@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: smart_reception_db
+    restart: always
+    environment:
+      POSTGRES_USER: receptionist_user
+      POSTGRES_PASSWORD: receptionist_pass
+      POSTGRES_DB: smart_reception
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: smart_reception_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://receptionist_user:receptionist_pass@db:5432/smart_reception
+      - SECRET_KEY=receptionist-secret-jwt-token-key-change-in-production-12345
+      - OPENAI_API_KEY=mock-openai-key
+      - VAPI_API_KEY=mock-vapi-key
+      - HUBSPOT_ACCESS_TOKEN=mock-hubspot-token
+      - GOOGLE_CLIENT_ID=mock-google-client-id
+      - GOOGLE_CLIENT_SECRET=mock-google-client-secret
+      - SMTP_SERVER=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USERNAME=mock-email@gmail.com
+      - SMTP_PASSWORD=mock-email-password
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: smart_reception_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,23 @@
+# Python
+backend/venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+backend/.pytest_cache/
+
+# Environment / secrets
+backend/.env
+backend/.env.secrets.local
+.env
+.env.local
+
+# Local runtime data
+backend/smart_reception.db
+backend/rag/storage/*
+!backend/rag/storage/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
