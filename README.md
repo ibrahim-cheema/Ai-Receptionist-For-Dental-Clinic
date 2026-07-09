@@ -165,3 +165,10 @@ To run the API integration test suite:
    ```bash
    pytest
    ```
+---
+
+## Demo
+
+Watch a complete walkthrough of the platform:
+
+🎥 **Loom Demo:** https://www.loom.com/share/057ae0b11ee94d2598d3f8197428298a
